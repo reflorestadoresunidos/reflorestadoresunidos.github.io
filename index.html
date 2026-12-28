@@ -134,7 +134,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("a[href]");
 
 var chat=document.getElementById("chat");
 function waLink(t){return "https://wa.me/"+WA+(t?"?text="+encodeURIComponent(t):"")}
-document.getElementById("waTop").href=waLink("Olá! Vim pelo Instagram e gostaria de falar com a Reflorestadores Unidos.");
+document.getElementById("waTop").href=waLink("Olá, sou ..., estava no seu Instagram.");
 function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
 function scroll(){chat.scrollTop=chat.scrollHeight;window.scrollTo(0,document.body.scrollHeight)}
 function add(node){chat.appendChild(node);scroll();return node}
@@ -175,7 +175,7 @@ async function choose(id,label){
         '<div class="prod"><img src="'+IMG.serrada+'" alt="Fardos de madeira serrada no depósito"><div><b>Madeira serrada</b><p>Pinus taeda com secagem controlada (KD e HT). Espessura de 14 a 25 mm, largura de 86 a 150 mm e comprimento de 1000 a 2440 mm.</p></div></div>'+
         '<div class="prod"><img src="'+IMG.biomassa+'" alt="Cavaco de madeira na mão"><div><b>Biomassa</b><p>Resultado do desdobro das toras, para caldeiras de indústrias. Granulometria padronizada e rastreabilidade da matéria-prima.</p></div></div>'+
       '</div>'),
-      el('<div class="links">'+link("Pedir orçamento no WhatsApp",waLink("Olá! Gostaria de um orçamento de produtos da Reflorestadores Unidos."),IC.wa,WA_TXT,true)+'</div>')
+      el('<div class="links">'+link("Pedir orçamento no WhatsApp",waLink("Olá, sou ..., estava no seu Instagram e gostaria de um orçamento."),IC.wa,WA_TXT,true)+'</div>')
     ]);return back();
   }
   if(id==="onde"){
@@ -194,7 +194,7 @@ async function choose(id,label){
   if(id==="siga"){
     await bot([
       "Acompanhe a Unidos nas redes:",
-      el('<div class="links">'+link("Instagram",IG,IC.ig,"@reflorestadoresunidos")+link("Facebook",FB,IC.fb,"Reflorestadores Unidos S.A.")+link("Site",SITE,IC.web,"reunidos.com.br")+link("E-mail",'mailto:'+MAIL,IC.mail,MAIL)+link("WhatsApp",waLink(""),IC.wa,WA_TXT)+link("Avaliar no Google",REVIEW,IC.star,"Deixe sua avaliação",true)+'</div>')
+      el('<div class="links">'+link("Instagram",IG,IC.ig,"@reflorestadoresunidos")+link("Facebook",FB,IC.fb,"Reflorestadores Unidos S.A.")+link("Site",SITE,IC.web,"reunidos.com.br")+link("E-mail",'mailto:'+MAIL,IC.mail,MAIL)+link("WhatsApp",waLink("Olá, sou ..., estava no seu Instagram."),IC.wa,WA_TXT)+link("Avaliar no Google",REVIEW,IC.star,"Deixe sua avaliação",true)+'</div>')
     ]);return back();
   }
   if(id==="mais"){
@@ -206,7 +206,7 @@ async function choose(id,label){
     f.onsubmit=async function(ev){
       ev.preventDefault();
       var n=f.querySelector("#fn").value.trim(),i=f.querySelector("#fi").value,m=f.querySelector("#fm").value.trim();
-      var txt="Olá! Meu nome é "+n+". Tenho interesse em: "+i+"."+(m?" "+m:"");
+      var txt="Olá, sou "+n+", estava no seu Instagram. Tenho interesse em: "+i+"."+(m?" "+m:"");
       var url=waLink(txt);
       track("clique_link",{link_nome:"Formulário WhatsApp",link_url:url});
       window.open(url,"_blank");
